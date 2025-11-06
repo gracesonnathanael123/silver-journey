@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reservations - Smart Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <h1>🅿️ Smart Parking</h1>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="booking.html">Book Parking</a>
+                <a href="my-reservations.html" class="active">My Reservations</a>
+                <div id="authLinks">
+                    <a href="login.html">Login</a>
+                    <a href="register.html" class="btn btn-small">Register</a>
+                </div>
+                <div id="userInfo" style="display: none;">
+                    <span class="user-name"></span>
+                    <button class="btn btn-small btn-danger" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>My Reservations</h2>
+
+        <div id="reservationsList">
+            <p class="info-text">Loading your reservations...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Parking System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check authentication and load reservations
+        checkAuth();
+        searchReservations();
+    </script>
+</body>
+</html>

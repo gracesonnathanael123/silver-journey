@@ -1,0 +1,92 @@
+### Test 1: Check if API is running
+GET http://localhost:5000
+
+### Test 2: Create Parking Spot A101
+POST http://localhost:5000/api/parking
+Content-Type: application/json
+
+{
+  "spotNumber": "A101",
+  "floor": 1,
+  "type": "regular",
+  "pricePerHour": 50,
+  "location": "Building A - Ground Floor"
+}
+
+### Test 3: Create Parking Spot A102
+POST http://localhost:5000/api/parking
+Content-Type: application/json
+
+{
+  "spotNumber": "A102",
+  "floor": 1,
+  "type": "compact",
+  "pricePerHour": 40,
+  "location": "Building A - Ground Floor"
+}
+
+### Test 4: Create Parking Spot B201
+POST http://localhost:5000/api/parking
+Content-Type: application/json
+
+{
+  "spotNumber": "B201",
+  "floor": 2,
+  "type": "large",
+  "pricePerHour": 60,
+  "location": "Building B - First Floor"
+}
+
+### Test 5: Get All Parking Spots
+GET http://localhost:5000/api/parking
+
+### Test 6: Get Available Spots Only
+GET http://localhost:5000/api/parking/available
+
+### Test 7: Register User 1
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "name": "Rajesh Kumar",
+  "email": "rajesh@example.com",
+  "password": "password123",
+  "phone": "9876543210",
+  "vehicleNumber": "TN01AB1234"
+}
+
+### Test 8: Register User 2
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "name": "Priya Sharma",
+  "email": "priya@example.com",
+  "password": "password123",
+  "phone": "9876543211",
+  "vehicleNumber": "TN02CD5678"
+}
+
+### Test 9: Get All Users
+GET http://localhost:5000/api/users
+
+### Test 10: Create Reservation (Replace USER_ID and SPOT_ID with actual IDs)
+POST http://localhost:5000/api/reservations
+Content-Type: application/json
+
+{
+  "user": "PUT_USER_ID_HERE",
+  "parkingSpot": "PUT_SPOT_ID_HERE",
+  "startTime": "2025-11-05T10:00:00Z",
+  "endTime": "2025-11-05T14:00:00Z",
+  "vehicleNumber": "TN01AB1234"
+}
+
+### Test 11: Get All Reservations
+GET http://localhost:5000/api/reservations
+
+### Test 12: Get User Reservations (Replace USER_ID)
+GET http://localhost:5000/api/reservations/user/PUT_USER_ID_HERE
+
+### Test 13: Cancel Reservation (Replace RESERVATION_ID)
+PATCH http://localhost:5000/api/reservations/PUT_RESERVATION_ID_HERE/cancel

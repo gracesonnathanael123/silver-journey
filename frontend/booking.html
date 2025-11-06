@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Parking - Smart Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <h1>🅿️ Smart Parking</h1>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="booking.html" class="active">Book Parking</a>
+                <a href="my-reservations.html">My Reservations</a>
+                <div id="authLinks">
+                    <a href="login.html">Login</a>
+                    <a href="register.html" class="btn btn-small">Register</a>
+                </div>
+                <div id="userInfo" style="display: none;">
+                    <span class="user-name"></span>
+                    <button class="btn btn-small btn-danger" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="booking-container">
+            <h2>Book Your Parking Spot</h2>
+
+            <!-- Login Required Message -->
+            <div id="loginRequired" style="display: none;" class="message error">
+                <p>Please <a href="login.html">login</a> or <a href="register.html">register</a> to book a parking spot.</p>
+            </div>
+
+            <!-- Booking Form (only visible when logged in) -->
+            <div id="bookingContent" style="display: none;">
+                
+                <!-- Step 1: Select Parking Spot -->
+                <div class="form-section">
+                    <h3>Step 1: Select Parking Spot</h3>
+                    <div id="availableSpots" class="spots-grid">
+                        <p>Loading available spots...</p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Booking Details -->
+                <div class="form-section" id="bookingDetails" style="display:none;">
+                    <h3>Step 2: Booking Details</h3>
+                    <div id="selectedSpotInfo" class="spot-info"></div>
+                    
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label>Start Time *</label>
+                            <input type="datetime-local" id="startTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>End Time *</label>
+                            <input type="datetime-local" id="endTime" required>
+                        </div>
+                        <div id="priceEstimate" class="price-estimate"></div>
+                        <button type="button" class="btn btn-success" onclick="confirmBooking()">Confirm Booking</button>
+                    </form>
+                    <div id="bookingMessage" class="message"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Parking System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check authentication and load booking page
+        initBookingPage();
+    </script>
+</body>
+</html>

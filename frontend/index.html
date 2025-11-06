@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <h1>🅿️ Smart Parking</h1>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="booking.html">Book Parking</a>
+                <a href="my-reservations.html">My Reservations</a>
+                <div id="authLinks">
+                    <a href="login.html">Login</a>
+                    <a href="register.html" class="btn btn-small">Register</a>
+                </div>
+                <div id="userInfo" style="display: none;">
+                    <span class="user-name"></span>
+                    <button class="btn btn-small btn-danger" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h2>Welcome to Smart Parking System</h2>
+            <p>Find and reserve your parking spot in seconds</p>
+            <a href="booking.html" class="btn btn-primary">Book Now</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="features">
+            <div class="feature-card">
+                <h3>🚗 Easy Booking</h3>
+                <p>Reserve your spot in just a few clicks</p>
+            </div>
+            <div class="feature-card">
+                <h3>💰 Best Prices</h3>
+                <p>Affordable rates starting from ₹30/hour</p>
+            </div>
+            <div class="feature-card">
+                <h3>📱 Real-time Updates</h3>
+                <p>Check availability instantly</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 Secure Payment</h3>
+                <p>Safe and secure transactions</p>
+            </div>
+        </section>
+
+        <section class="available-spots">
+            <h2>Available Parking Spots</h2>
+            <div id="spotsList" class="spots-grid">
+                <p>Loading available spots...</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Smart Parking System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check if user is logged in
+        checkAuth();
+        // Load available spots on home page
+        loadAvailableSpots();
+    </script>
+</body>
+</html>
